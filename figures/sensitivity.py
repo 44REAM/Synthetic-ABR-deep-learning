@@ -27,6 +27,7 @@ matplotlib.use('Agg')
 matplotlib.rcParams.update({'font.family': 'Times New Roman', 'mathtext.fontset': 'stix',
                             'pdf.fonttype': 42})   # Times New Roman, embedded as TrueType
 from matplotlib.colors import BoundaryNorm, ListedColormap
+from matplotlib.lines import Line2D
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -41,11 +42,12 @@ FIG_WIDTH = 7.2                      # inches, double column
 # Columns: sweep, title, colour map and the part of it used (normal setting first), colour-bar label,
 # tick labels shown on the colour bar (setting -> label)
 SWEEPS = [
-    ('OHC loss (cOHC)', 'Rønne, OHC loss', 'viridis', (0.0, 0.95), r'$c_{\mathrm{OHC}}$',
+    ('OHC loss (cOHC)', 'Rønne, OHC loss', 'viridis', (0.0, 0.95), r'OHC scaling factor, $C_{\mathrm{OHC}}$',
      {'cOHC 1.0': '1.0', 'cOHC 0.5': '0.5', 'cOHC 0.0': '0'}),
-    ('IHC loss (cIHC)', 'Rønne, IHC loss', 'plasma', (0.0, 0.92), r'$c_{\mathrm{IHC}}$',
+    ('IHC loss (cIHC)', 'Rønne, IHC loss', 'plasma', (0.0, 0.92), r'IHC scaling factor, $C_{\mathrm{IHC}}$',
      {'cIHC 1.0': '1.0', 'cIHC 0.5': '0.5', 'cIHC 0.0': '0'}),
-    ('synaptopathy', 'Verhulst, synaptopathy', 'magma', (0.0, 0.9), r'$N_{\mathrm{H}}/N_{\mathrm{M}}/N_{\mathrm{L}}$',
+    ('synaptopathy', 'Verhulst, synaptopathy', 'magma', (0.0, 0.9),
+     r'AN fibres, $N_{\mathrm{H}}/N_{\mathrm{M}}/N_{\mathrm{L}}$',
      {'numH/M/L 13/3/3': '13/3/3', 'numH/M/L 1/3/3': '1/3/3', 'numH/M/L 1/0/0': '1/0/0'}),
     ('OHC loss (flat profile)', 'Verhulst, OHC loss', 'coolwarm', (0.0, 1.0), 'Hearing profile',
      {'Flat00': 'Flat00', 'Flat35': 'Flat35'}),
@@ -83,12 +85,12 @@ def sensitivity_figure() -> Path:
         draw_lines(ax, {k: amp.loc[(sweep, s)] for k, s in enumerate(settings)}, colours)
         ax.set_ylim(0, AMPLITUDE_MAX_UV)                           # one amplitude scale for the row
         ax.set_yticks(np.arange(0, AMPLITUDE_MAX_UV + 0.01, 0.2))
-        ax.set_title(title, fontsize=8)
+        ax.set_title(f'Test: {title}', fontsize=8)
         if j == 0:
             ax.set_ylabel('Simulated wave V\namplitude (µV)', fontsize=7)
         else:
             ax.set_yticklabels([])
-        # Rows below: P(wave V absent) of each training source
+        # Rows below: the predicted probability of wave V absence of each training source
         for i, (source, source_name) in enumerate(SOURCES.items(), start=1):
             ax = axes[i, j]
             ax.axhline(0.5, color='0.85', linewidth=0.6, zorder=1)
@@ -96,7 +98,7 @@ def sensitivity_figure() -> Path:
             ax.set_ylim(-0.03, 1.03)
             ax.set_yticks([0, 0.5, 1])
             if j == 0:
-                ax.set_ylabel(f'Trained on {source_name}\nP(wave V absent)', fontsize=7)
+                ax.set_ylabel(f'Train: {source_name}', fontsize=7)
             else:
                 ax.set_yticklabels([])
         axes[-1, j].set_xlabel('Stimulus level (dB peSPL)', fontsize=7)
@@ -118,6 +120,13 @@ def sensitivity_figure() -> Path:
         cbar.ax.minorticks_off()
         cbar.outline.set_visible(False)
         cbar.set_label(bar_label, fontsize=7, labelpad=2)
+    # Thin line separating the simulated amplitudes (top row) from the model predictions (rows below)
+    y_sep = (axes[0, 0].get_position().y0 + axes[1, 0].get_position().y1) / 2
+    fig.add_artist(Line2D([0.015, 0.985], [y_sep, y_sep], transform=fig.transFigure, color='0.55', linewidth=0.6))
+    # One label spanning the probability rows, left of the training-source labels
+    top, bottom = axes[1, 0].get_position().y1, axes[-1, 0].get_position().y0
+    fig.text(0.2 / FIG_WIDTH, (top + bottom) / 2, 'Predicted probability of wave V absence', rotation=90,
+             ha='center', va='center', fontsize=7)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for ext in ('png', 'pdf'):
         fig.savefig(OUT_DIR / f'sensitivity.{ext}', dpi=DPI)

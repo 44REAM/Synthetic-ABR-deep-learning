@@ -20,27 +20,27 @@ def run(script: str, **settings: str) -> None:
 
 
 def main() -> None:
-    # Label rule (Supplementary Fig. 2)
+    # Label rule (Supplementary Fig. 3)
     run('analysis/cutpoints.py')
     run('figures/cutpoints.py')
 
-    # Augmentation (Supplementary Figs. 3 and 4, Supplementary Table 7)
+    # Augmentation (Supplementary Figs. 4 and 5, Supplementary Table 5)
     run('analysis/tune_augmentation.py', ABR_ARCH='eegconformer')
     run('analysis/tune_augmentation.py', ABR_ARCH='cwt_vit')
     run('figures/tune_augmentation.py')
 
-    # Equal development size (Fig. 2, Supplementary Fig. 5)
+    # Equal development size (Fig. 2, Supplementary Fig. 6)
     run('analysis/real_vs_synthetic.py', ABR_SETTING='noaug')
     run('analysis/real_vs_synthetic.py', ABR_SETTING='aug')
     run('figures/real_vs_synthetic.py')
     run('analysis/real_vs_synthetic_cwt_vit.py')
     run('figures/real_vs_synthetic_cwt_vit.py')
 
-    # Development-pool size (Supplementary Fig. 6)
+    # Development-pool size (Supplementary Fig. 7)
     run('analysis/dev_size.py')
     run('figures/dev_size.py')
 
-    # Architectures and conventional detectors (Fig. 3, Supplementary Fig. 7, Supplementary Tables 8 and 9)
+    # Architectures and conventional detectors (Fig. 3, Supplementary Fig. 8, Supplementary Tables 8 and 9)
     run('analysis/multi_arch.py')
     run('analysis/template.py')
     run('analysis/adjacent.py')
@@ -58,14 +58,14 @@ def main() -> None:
     run('analysis/sensitivity.py')
     run('figures/sensitivity.py')
 
-    # Waveform variability (Table 1, Supplementary Table 2, Supplementary Fig. 1)
+    # Waveform variability (Table I, Supplementary Table 4, Supplementary Fig. 1)
     run('analysis/variability.py')
     run('figures/variability.py')
 
-    # Synthetic waveform examples (Supplementary Figs. 8 and 9)
+    # Synthetic waveform examples (Supplementary Figs. 2 and 9)
     run('figures/synthetic_waveforms.py')
 
-    # Label and parameter counts (Supplementary Tables 1 and 5)
+    # Label and parameter counts (Supplementary Tables 1 and 6)
     run('analysis/label_counts.py')
     run('analysis/param_counts.py')
 

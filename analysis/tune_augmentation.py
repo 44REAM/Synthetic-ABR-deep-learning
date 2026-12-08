@@ -80,7 +80,7 @@ def main() -> None:
     out(cells.unstack('sources').reindex(index=order, columns=sources).rename(columns=SOURCES).fillna('-').to_string())
     not_tuned = [s for s in PAPER_HUMAN_SETTINGS if s not in TUNE_SETTINGS[ARCH]['tune_human']]
     if not_tuned:
-        out('\nHuman sources not tuned here, in selected.json as in the paper (Supplementary Table 6): '
+        out('\nHuman sources not tuned here, in selected.json as in the paper (Supplementary Table 5): '
             + '; '.join(f'{SOURCES[s]} {PAPER_HUMAN_SETTINGS[s]}' for s in not_tuned))
 
     (RESULTS_DIR / 'summary.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')

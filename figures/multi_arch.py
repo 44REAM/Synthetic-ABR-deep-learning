@@ -59,7 +59,7 @@ DETECTORS = {'template': 'Template\n(no training)', 'adjacent': 'Adjacent\n(no t
 COLUMNS = {**ARCHS, **DETECTORS}
 SHORT = {'wang': 'Mendeley', 'southampton': 'Southampton', 'physionet': 'PhysioNet', 'roenne': 'Rønne',
          'verhulst': 'Verhulst', 'roenne+verhulst': 'Rønne + Verhulst', 'mixup': 'MixUp', 'cutmix': 'CutMix',
-         'gaussian': 'Matched Gaussian'}       # the control name of Table 1
+         'gaussian': 'Matched Gaussian'}       # the control name of Table I
 INITIAL = {'wang': 'M', 'southampton': 'S', 'physionet': 'P'}
 ROWS = list(SOURCES)
 # Row indices after which a separator is drawn (human | synthetic, MixUp and CutMix included | control)
@@ -72,8 +72,9 @@ GROUP_ENDS_B = [2, 7]
 LEFT, RIGHT = 0.16 * FIG_WIDTH, 0.9 * FIG_WIDTH
 GAP = 0.08                           # between heatmaps, in heatmap widths
 ROW_HEIGHT = 0.325
-TITLE_HEIGHT = 0.5
+TITLE_HEIGHT = 0.4                  # two-line test-set titles (the panel letters now sit below the panels)
 LABEL_HEIGHT = 0.8
+SUBLABEL_HEIGHT = 0.22               # IEEE subfigure label, (a) or (b), centred below each panel
 # Single-hue sequential scale, white to green (#1a9641);
 # black text stays readable on its darkest cells
 CMAP = LinearSegmentedColormap.from_list('auroc', ['#FFFFFF', '#1A9641'])
@@ -141,12 +142,11 @@ def figure(subset: str, stem: str) -> Path:
     ci, diffs = load(subset)
     panels = {'a': (TEST_SETS, ROWS, GROUP_ENDS), 'b': (FREQ_SETS, ROWS_B, GROUP_ENDS_B)}
     heights = {k: len(rows) * ROW_HEIGHT for k, (_, rows, _) in panels.items()}       # heatmap heights
-    height = sum(TITLE_HEIGHT + h + LABEL_HEIGHT for h in heights.values())
+    height = sum(TITLE_HEIGHT + h + LABEL_HEIGHT + SUBLABEL_HEIGHT for h in heights.values())
     width = (RIGHT - LEFT) / (len(TEST_SETS) + (len(TEST_SETS) - 1) * GAP)          # one heatmap
     fig = plt.figure(figsize=(FIG_WIDTH, height))
     top = 0.0                            # inches from the top of the figure
     for letter, (sets, rows, group_ends) in panels.items():
-        fig.text(0.012, 1 - (top + 0.05) / height, letter, fontsize=11, fontweight='bold', va='top')
         top += TITLE_HEIGHT
         h = heights[letter]
         for j, (eval_set, set_name) in enumerate(sets.items()):     # left-aligned, panel b under the first two
@@ -158,10 +158,14 @@ def figure(subset: str, stem: str) -> Path:
                          fontsize=8)
         fig.text(0.015, 1 - (top + h / 2) / height, 'Training source', rotation=90, va='center', fontsize=8)
         top += h + LABEL_HEIGHT
+        # IEEE style: (a), (b) in 8-point Times New Roman, centred below the subfigure's heatmaps
+        centre = LEFT + (len(sets) * width + (len(sets) - 1) * width * GAP) / 2
+        fig.text(centre / FIG_WIDTH, 1 - top / height, f'({letter})', fontsize=8, ha='center', va='top')
+        top += SUBLABEL_HEIGHT
     # Colour bar in the free third place of panel b
     h = heights['b']
     cax = fig.add_axes(((LEFT + 2 * width * (1 + GAP) + 0.35 * width) / FIG_WIDTH,
-                        (LABEL_HEIGHT + 0.2 * h) / height, 0.09 / FIG_WIDTH, 0.6 * h / height))
+                        (SUBLABEL_HEIGHT + LABEL_HEIGHT + 0.2 * h) / height, 0.09 / FIG_WIDTH, 0.6 * h / height))
     cbar = fig.colorbar(image, cax=cax, extend='min')
     cbar.set_label('Mean AUROC over 30 runs', fontsize=7)
     cbar.ax.tick_params(labelsize=6)

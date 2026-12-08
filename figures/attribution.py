@@ -54,7 +54,7 @@ MAIN_ARCH, MAIN_BASELINE = 'eegconformer', 'subject_mean'
 LEVEL_BIN_DB = {'wang': 10.0, 'southampton': None, 'physionet': 10.0}
 # Test sets (rows, PhysioNet both frequencies together), training sources (columns), level units
 LEVEL_SOURCES = {'roenne': 'Rønne', 'verhulst': 'Verhulst', 'roenne+verhulst': 'Rønne+Verhulst',
-                 'gaussian': 'Matched Gaussian'}       # the control name of Table 1
+                 'gaussian': 'Matched Gaussian'}       # the control name of Table I
 LEVEL_UNITS = {'wang': 'dB nHL', 'southampton': 'dB SL', 'physionet': 'dB peSPL'}
 HALVES = {0: 'Wave V present', 1: 'Wave V absent'}       # expert label (label 1 = wave V absent)
 IMAGE_FREQ_TICKS = [0, 4, 9, 19, 29]         # CWT rows (scales 1, 5, 10, 20, 30) labelled with their frequency
@@ -170,11 +170,11 @@ def levels_figure(eval_sets: dict[str, list[dict]]) -> Path:
                     ax.set_yticklabels([name for name, _, _, _ in traces])
                     ws = [w - k * s for k, (_, _, w, _) in enumerate(traces)]    # the whole traces stay inside
                     ax.set_ylim(min(w.min() for w in ws) - 0.1 * s, max(w.max() for w in ws) + 0.1 * s)
-                    ax.set_ylabel(f'{set_name}\n({LEVEL_UNITS[eval_set]})', fontsize=7)
+                    ax.set_ylabel(f'Test: {set_name}\n({LEVEL_UNITS[eval_set]})', fontsize=7)
                 if i == 0:
-                    ax.set_title(source_name, fontsize=7.5)
+                    ax.set_title(f'Train: {source_name}', fontsize=7.5)
                 if i == len(TEST_SETS) - 1 and label == 1:
-                    ax.set_xlabel('ms after the stimulus', fontsize=7)
+                    ax.set_xlabel('Time after stimulus (ms)', fontsize=7)
         mean_row = panels_in[label] / len(TEST_SETS)
         subfig.subplots_adjust(left=0.15, right=0.87, top=1 - top_in / heights[label],
                                bottom=bottom_in[label] / heights[label], hspace=gap / mean_row, wspace=0.12)
@@ -182,6 +182,7 @@ def levels_figure(eval_sets: dict[str, list[dict]]) -> Path:
     cbar = fig.colorbar(lc, cax=cax)
     cbar.set_label('Attribution\n← present   absent →', fontsize=7)
     cbar.ax.tick_params(labelsize=6)
+    fig.supylabel('Stimulus level', fontsize=7, x=0.32 / FIG_WIDTH)     # just left of the test-set labels
     return save(fig, 'attribution_levels')
 
 
@@ -224,11 +225,11 @@ def image_halves_figure() -> Path | None:
                 image_axes(ax, t_ms, freq_hz)
                 ax.tick_params(labelsize=5.5, length=2)
                 if i == 0:
-                    ax.set_title(source_name, fontsize=7.5)
+                    ax.set_title(f'Train: {source_name}', fontsize=7.5)
                 if j == 0:
-                    ax.set_ylabel(set_name, fontsize=7)
+                    ax.set_ylabel(f'Test: {set_name}', fontsize=7)
                 if i == len(TEST_SETS) - 1 and label == 1:
-                    ax.set_xlabel('ms after the stimulus', fontsize=7)
+                    ax.set_xlabel('Time after stimulus (ms)', fontsize=7)
         subfig.subplots_adjust(left=left_in / FIG_WIDTH, right=0.87, top=1 - top_in / heights[label],
                                bottom=bottom_in[label] / heights[label], hspace=gap / panel_h, wspace=0.08)
     cax = fig.add_axes((0.9, 0.3, 0.012, 0.4))

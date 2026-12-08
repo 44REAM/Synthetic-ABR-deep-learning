@@ -45,7 +45,7 @@ FIG_WIDTH, FIG_HEIGHT = 7.2, 7.25    # inches, double column
 CMAP = plt.get_cmap('Blues')         # sequential, one hue: light = less similar
 VMIN, VMAX = 0.5, 1.0
 AUGMENTATION = 'none'                # the waveforms as generated or recorded
-# Rows in groups (real datasets, auditory models, Gaussian controls), as Supplementary Table 2
+# Rows in groups (real datasets, auditory models, Gaussian controls), as Supplementary Table 4
 ROW_GROUPS = [
     [('wang', 'Mendeley'), ('southampton', 'Southampton'), ('physionet_1', 'PhysioNet 1 kHz'),
      ('physionet_4', 'PhysioNet 4 kHz')],

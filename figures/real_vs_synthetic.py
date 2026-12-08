@@ -49,7 +49,7 @@ DPI = 500
 FIG_WIDTH = 7.2                      # inches, double column
 SHORT = {'wang': 'Mendeley', 'southampton': 'Southampton', 'physionet': 'PhysioNet', 'roenne': 'Rønne',
          'verhulst': 'Verhulst', 'roenne+verhulst': 'Rønne +\nVerhulst', 'mixup': 'MixUp', 'cutmix': 'CutMix',
-         # The control names of Table 1, on one line: two-line labels of neighbouring ticks touch
+         # The control names of Table I, on one line: two-line labels of neighbouring ticks touch
          'gaussian': 'Matched Gaussian', 'gaussian_latency': 'Latency-matched Gaussian',
          'simple_gaussian': 'Unmatched Gaussian'}
 INITIAL = {'wang': 'M', 'southampton': 'S', 'physionet': 'P'}

@@ -33,7 +33,7 @@ RESULTS_DIR = REPOSITORY_ROOT / 'results' / 'threshold_metrics'
 OUT_DIR = RESULTS_DIR / 'tables'
 EVAL_SETS = {**TEST_SETS, **FREQUENCY_SETS}           # table groups, in this order
 NAMES = {**SOURCES, 'roenne': 'R{\\o}nne', 'roenne+verhulst': 'R{\\o}nne+Verhulst',
-         'gaussian': 'Matched Gaussian'}       # the control name of Table 1
+         'gaussian': 'Matched Gaussian'}       # the control name of Table I
 ARCH_NAMES = {**ARCHS, 'template': 'Template cross-correlation (no training)',
               'adjacent': 'Adjacent-level correlation (no training)',
               'template_adjacent': 'Template + adjacent-level correlation (no training)'}

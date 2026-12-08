@@ -46,7 +46,7 @@ SUBSETS = {'all': 'dev_size'}                                    # subset -> out
 AUGMENTATIONS = {'none': ('No augmentation', REPOSITORY_ROOT / 'results' / 'real_vs_synthetic_noaug'),
                  'tuned': ('Tuned augmentation', REPOSITORY_ROOT / 'results' / 'real_vs_synthetic_aug')}
 SHORT = {'roenne': 'Rønne', 'verhulst': 'Verhulst', 'roenne+verhulst': 'Rønne + Verhulst',
-         'gaussian': 'Matched Gaussian'}       # the control name of Table 1
+         'gaussian': 'Matched Gaussian'}       # the control name of Table I
 # Okabe-Ito hues in fixed order; markers as secondary encoding.
 STYLE = {'roenne': ('#0072B2', 'o', '-'), 'verhulst': ('#56B4E9', 's', '-'), 'roenne+verhulst': ('#CC79A7', '^', '-'),
          'gaussian': ('#D55E00', 'D', '--')}
