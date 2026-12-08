@@ -46,8 +46,9 @@ them in order. The Rønne subjects are rebuilt from the stored parameters in
 ## Archived results
 
 All runs reported in the paper (the `results/` folder written by steps 2 and 3) are archived on
-Zenodo: <https://doi.org/10.5281/zenodo.24970286>. With them in `results/`, step 3 reproduces the
-analyses, figures and tables without retraining.
+Hugging Face with the synthetic data and a snapshot of this code: <https://doi.org/10.57967/hf/12311>.
+The real recordings are not included; download them as described in [Data](#data). With the archive
+unpacked at the repository root, step 3 reproduces the analyses, figures and tables without retraining.
 
 ## Repository
 
@@ -57,7 +58,7 @@ analyses, figures and tables without retraining.
 | `experiments/` | one training grid per experiment, 30 Monte Carlo runs per setting (10 for the CWT-ViT augmentation tuning) |
 | `analysis/`, `figures/`, `tables/` | statistics, figures and supplementary tables |
 | `datasets/` | labels and Rønne subject parameters (included), the downloaded recordings, the synthetic data written by step 1 |
-| `results/` | written by steps 2 and 3, one folder per experiment or analysis (about 30 GB, mostly checkpoints); only the selected augmentation settings (`selected.json`) are included here, the complete folder is on [Zenodo](https://doi.org/10.5281/zenodo.24970286) |
+| `results/` | written by steps 2 and 3, one folder per experiment or analysis (about 30 GB, mostly checkpoints); only the selected augmentation settings (`selected.json`) are included here, the complete folder is on [Hugging Face](https://doi.org/10.57967/hf/12311) |
 | `amt_patch/` | the two patched AMT files |
 
 An experiment folder holds `runs/*.json` (settings, validation loss, augmentation), `predictions/*.csv.gz`
